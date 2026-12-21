@@ -25,6 +25,11 @@ on:
         required: false
         type: string
         default: ''
+      release_service_account:
+        description: 'Service account that deploys promoted (non pull request) versions. When empty, every deploy uses github-<gcp_project>@<gcp_project>.iam.gserviceaccount.com.'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -54,6 +59,7 @@ jobs:
       gcp_project_id: ${{ inputs.gcp_project_id }}
       version: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || inputs.version }}
       promote: ${{ github.event_name != 'pull_request' }}
+      release_service_account: ${{ inputs.release_service_account }}
     secrets: inherit
 
   test:
