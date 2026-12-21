@@ -17,3 +17,11 @@ If neither is present the deploy fails rather than guessing.
 
 `pipeline.yml` deploys each pull request to its own non-promoted App Engine version named
 `pr-<number>`, and deletes it when the PR closes.
+
+## Release deployer
+
+Callers of `pipeline.yml` or `deploy.yml` can set `release_service_account` to deploy promoted versions as a
+different service account than pull request candidates. Unpromoted candidates always deploy as
+`github-<gcp_project>@<gcp_project>.iam.gserviceaccount.com`, and any `service_account:` line is removed from
+their staged `app.yaml`, so they run as the default App Engine service account. auth-provider uses this so only
+master can deploy code that runs as `token-signer`.
