@@ -48,7 +48,6 @@ jobs:
         with:
           java-version: ${{inputs.JDK_VERSION}}
           distribution: 'temurin'
-          cache: 'gradle'
 
       - name: Chmod gradlew
         run: chmod +x ./gradlew
