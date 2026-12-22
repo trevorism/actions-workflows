@@ -30,6 +30,9 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    concurrency:
+      group: cleanup-pr-${{ inputs.service != '' && inputs.service || github.event.repository.name }}
+      cancel-in-progress: false
     steps:
       - name: Auth with google
         uses: 'google-github-actions/auth@v3'
@@ -61,6 +64,6 @@ jobs:
               gcloud app versions delete "${version}" \
                 --service="${SERVICE}" \
                 --project="${GCP_PROJECT}" \
-                --quiet || true
+                --quiet || echo "::warning::Could not delete ${SERVICE}/${version}"
             fi
           done
