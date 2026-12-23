@@ -1,0 +1,16 @@
+name: 'Prepare candidate app.yaml'
+description: 'Makes an unpromoted candidate run as the default App Engine service account on a single instance'
+
+inputs:
+  app-yaml:
+    description: 'Path to the staged app.yaml'
+    required: false
+    default: 'build/staged-app/app.yaml'
+
+runs:
+  using: composite
+  steps:
+    - shell: pwsh
+      env:
+        APP_YAML: ${{ inputs.app-yaml }}
+      run: '& "$env:GITHUB_ACTION_PATH/prepare-candidate-app-yaml.ps1" -AppYaml $env:APP_YAML'
