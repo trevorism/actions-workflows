@@ -18,6 +18,10 @@ If neither is present the deploy fails rather than guessing.
 `pipeline.yml` deploys each pull request to its own non-promoted App Engine version named
 `pr-<number>`, and deletes it when the PR closes.
 
+Each candidate runs on a single instance: the `prepare-candidate-app-yaml` action sets `max_instances: 1` in
+the staged `app.yaml` (leaving `manual_scaling` alone). PR versions of auth-provider sign with a key generated per
+instance, so a token issued by one instance is refused by another; one instance keeps acceptance deterministic.
+
 ## Release deployer
 
 Callers of `pipeline.yml` or `deploy.yml` can set `release_service_account` to deploy promoted versions as a

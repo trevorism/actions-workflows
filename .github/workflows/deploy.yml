@@ -114,10 +114,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Run unpromoted candidates as the default App Engine service account
+      - name: Prepare the unpromoted candidate's app.yaml
         if: ${{ !inputs.promote }}
-        shell: bash
-        run: sed -i '/^service_account:/d' build/staged-app/app.yaml
+        uses: trevorism/actions-workflows/.github/actions/prepare-candidate-app-yaml@master
 
       - name: 'Deploy to App Engine'
         id: deploy
