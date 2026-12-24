@@ -1,0 +1,21 @@
+name: 'Train AOT cache'
+description: 'Builds a JDK AOT cache for a staged app whose entrypoint names -XX:AOTCache, by starting it offline in the App Engine runtime image'
+
+inputs:
+  staged-app:
+    description: 'Directory holding the staged app.yaml and jar'
+    required: false
+    default: 'build/staged-app'
+  runtime-image:
+    description: 'App Engine runtime image whose JVM will load the cache'
+    required: false
+    default: 'us-central1-docker.pkg.dev/serverless-runtimes/google-24-full/runtimes/java25:latest'
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        STAGED_APP: ${{ inputs.staged-app }}
+        RUNTIME_IMAGE: ${{ inputs.runtime-image }}
+      run: '"$GITHUB_ACTION_PATH/train-aot-cache.sh"'
