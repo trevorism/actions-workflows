@@ -52,7 +52,7 @@ jobs:
   deploy:
     needs: [build]
     if: github.event.action != 'closed'
-    uses: trevorism/actions-workflows/.github/workflows/deploy.yml@feature/aot-cache
+    uses: trevorism/actions-workflows/.github/workflows/deploy.yml@master
     with:
       JDK_VERSION: ${{ inputs.JDK_VERSION }}
       gcp_project: ${{ inputs.gcp_project }}

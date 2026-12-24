@@ -115,7 +115,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Train the AOT cache
-        uses: trevorism/actions-workflows/.github/actions/train-aot-cache@feature/aot-cache
+        uses: trevorism/actions-workflows/.github/actions/train-aot-cache@master
 
       - name: Prepare the unpromoted candidate's app.yaml
         if: ${{ !inputs.promote }}
