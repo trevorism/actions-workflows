@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+BUILDPACK_FILE_TIMESTAMP=315532801
+
 app_yaml="$STAGED_APP/app.yaml"
 entrypoint=$(grep -E '^entrypoint:' "$app_yaml" | sed -E 's/^entrypoint:[[:space:]]*//')
 cache=$(grep -oE -- '-XX:AOTCache=[^[:space:]]+' <<<"$entrypoint" | cut -d= -f2)
@@ -19,6 +21,8 @@ drop_cache_flag() {
 }
 
 [ -n "$jar" ] && [ -f "$STAGED_APP/$jar" ] || drop_cache_flag "Entrypoint jar '$jar' is not staged"
+
+touch -d "@$BUILDPACK_FILE_TIMESTAMP" "$STAGED_APP/$jar"
 
 docker run --rm --network none --user root \
   -v "$(realpath "$STAGED_APP"):/workspace" -w /workspace \
