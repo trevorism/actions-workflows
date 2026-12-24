@@ -26,10 +26,12 @@ drop_cache_flag() {
 
 touch -d "@$BUILDPACK_FILE_TIMESTAMP" "$STAGED_APP/$jar"
 
+training_command=$(sed -E "s/^java /java -XX:AOTCacheOutput=$cache /" <<<"$plain_entrypoint")
+
 training_output=$(docker run --rm --network none --user root \
   -v "$(realpath "$STAGED_APP"):/workspace" -w /workspace \
   --entrypoint bash "$RUNTIME_IMAGE" -c '
-    java -XX:AOTCacheOutput="$0" -jar "$1" > /tmp/aot-training.log 2>&1 &
+    $2 > /tmp/aot-training.log 2>&1 &
     pid=$!
     for attempt in $(seq 1 90); do
       curl -sf -o /dev/null http://localhost:8080/ping && break
@@ -43,7 +45,7 @@ training_output=$(docker run --rm --network none --user root \
     java_home=$(java -XshowSettings:properties -version 2>&1 | sed -n "s/^ *java.home = //p")
     cp "$java_home/release" "$0.release" && echo "java.home=$java_home"
     chmod a+r "$0" "$0.release" 2>/dev/null
-  ' "$cache" "$jar") || drop_cache_flag "The training run failed"
+  ' "$cache" "$jar" "$training_command") || drop_cache_flag "The training run failed"
 echo "$training_output"
 
 java_home=$(sed -n 's/^java.home=//p' <<<"$training_output")
