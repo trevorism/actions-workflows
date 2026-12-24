@@ -38,4 +38,4 @@ docker run --rm --network none --user root \
   ' "$cache" "$jar" || drop_cache_flag "The training run failed"
 
 [ -s "$STAGED_APP/$cache" ] || drop_cache_flag "The training run wrote no cache"
-echo "AOT cache $cache: $(du -h "$STAGED_APP/$cache" | cut -f1)"
+echo "AOT cache $cache: $(du -h "$STAGED_APP/$cache" | cut -f1), trained against $(stat -c '%Y %s %n' "$STAGED_APP/$jar")"
