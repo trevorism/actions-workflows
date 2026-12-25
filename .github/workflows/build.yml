@@ -36,6 +36,7 @@ jobs:
         run: ./gradlew clean build -P"trevorism.test.event=enabled"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TREVORISM_TEST_EVENT: ${{ github.event_name != 'pull_request' && 'enabled' || '' }}
 
       - name: JUnit Report Action
         uses: mikepenz/action-junit-report@v6.4.1
